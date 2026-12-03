@@ -13,7 +13,7 @@
             --card-bg: #FFFFFF;
             --text-dark: #1E293B;
             --text-muted: #64748B;
-            --border-color: #E2E8F0;
+            --border-color: #CBD5E1;
         }
 
         * {
@@ -32,27 +32,27 @@
         header {
             background: linear-gradient(135deg, var(--primary-blue) 0%, #0F172A 100%);
             color: white;
-            padding: 4rem 2rem;
+            padding: 3.5rem 2rem;
             text-align: center;
             border-bottom: 4px solid var(--accent-gold);
         }
 
         header h1 {
             font-family: 'Cinzel', serif;
-            font-size: 2.5rem;
+            font-size: 2.4rem;
             letter-spacing: 1px;
             margin-bottom: 0.5rem;
         }
 
         header p {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #CBD5E1;
-            max-width: 700px;
+            max-width: 750px;
             margin: 0 auto;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 950px;
             margin: 0 auto;
             padding: 3rem 1.5rem;
         }
@@ -75,83 +75,90 @@
             margin: 0.5rem auto 0;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .card {
+        /* ACCORDION STYLES */
+        .accordion-item {
             background: var(--card-bg);
-            border-radius: 8px;
-            padding: 2rem;
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        .card h3 {
-            color: var(--primary-blue);
-            font-size: 1.25rem;
-            margin-bottom: 0.75rem;
+        .accordion-header {
+            background-color: #FFFFFF;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
-        }
-
-        .badge {
-            background-color: #FEF3C7;
-            color: #92400E;
-            font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            text-transform: uppercase;
+            color: var(--primary-blue);
+            font-size: 1.15rem;
+            user-select: none;
+            transition: background-color 0.2s ease;
         }
 
-        .timeline {
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto 4rem;
-            padding-left: 2rem;
-            border-left: 3px solid var(--accent-gold);
+        .accordion-header:hover {
+            background-color: #F1F5F9;
         }
 
-        .timeline-item {
-            margin-bottom: 2.5rem;
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -2.6rem;
-            top: 0.2rem;
-            width: 1rem;
-            height: 1rem;
-            border-radius: 50%;
-            background-color: var(--primary-blue);
-            border: 3px solid var(--accent-gold);
-        }
-
-        .timeline-week {
-            font-weight: 700;
-            color: var(--accent-gold);
-            text-transform: uppercase;
+        .accordion-header .week-tag {
             font-size: 0.85rem;
-            letter-spacing: 1px;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            margin-right: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
         }
 
-        .timeline-title {
-            font-size: 1.3rem;
+        .accordion-header .icon {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            background-color: #FAFAFA;
+            border-top: 1px solid transparent;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            max-height: 2500px; /* Expands to fit content */
+        }
+
+        .content-box {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-gold);
+            margin-bottom: 1.25rem;
+        }
+
+        .content-box h4 {
             color: var(--primary-blue);
             margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .content-box ul {
+            padding-left: 1.25rem;
+        }
+
+        .content-box li {
+            margin-bottom: 0.4rem;
         }
 
         footer {
@@ -175,68 +182,142 @@
         <h1>Spiritual Progression Portfolio</h1>
         <p>Omar Junior Osorio Leon | IT Capstone — Ensign College</p>
         <p style="font-style: italic; font-size: 0.95rem; margin-top: 0.5rem; color: #E2E8F0;">
-            "Integrating Disciple Leadership, Covenants, and Ethical Stewardship into Cybersecurity & Technology"
+            Click on any week below to explore my notes, scriptures, and spiritual reflections.
         </p>
     </header>
 
     <div class="container">
 
-        <!-- GUIDING PRINCIPLES -->
-        <h2 class="section-title">Foundational Guiding Principles</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Faith & Trust in God <span class="badge">Core Anchor</span></h3>
-                <p>Trusting Heavenly Father means advancing with confidence even when technical or life challenges lack immediate answers. Spiritual guidance provides the clarity needed to make ethical decisions in complex IT environments.</p>
+        <h2 class="section-title">Weekly Notes & Reflections</h2>
+
+        <!-- WEEK 1 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div>
+                    <span class="week-tag">Week 1</span>
+                    Foundational Spiritual Principles & Discernment
+                </div>
+                <span class="icon">▼</span>
             </div>
-            <div class="card">
-                <h3>Study & Faith (D&C 88:118) <span class="badge">Growth</span></h3>
-                <p>In a rapidly changing technological landscape, continuous learning requires both intellectual diligence and spiritual discernment, ensuring we seek truth from reliable, God-given sources.</p>
-            </div>
-            <div class="card">
-                <h3>Stewardship & Protection (Mosiah 2:17) <span class="badge">Service</span></h3>
-                <p>Cybersecurity is fundamentally a service profession. Protecting network infrastructure and user privacy is a concrete way of safeguarding God's children with integrity and respect.</p>
+            <div class="accordion-content">
+                <div class="content-box">
+                    <h4>Three Guiding Principles:</h4>
+                    <ul>
+                        <li><strong>Faith and Trust in God:</strong> Trusting Heavenly Father means moving forward even when I do not understand everything around me. Decisions in my life and future IT career must reflect my gospel values.</li>
+                        <li><strong>Lifelong Learning through Study and Faith (D&C 88:118):</strong> Technology changes constantly, requiring continuous practice and study. This applies equally to spiritual growth—seeking knowledge by study and faith.</li>
+                        <li><strong>Personal Revelation and Spiritual Discernment:</strong> Guidance through the Holy Ghost helps recognize truth in an information-heavy world, fostering responsibility, honesty, and good judgment in technical roles.</li>
+                    </ul>
+                </div>
+                <div class="content-box">
+                    <h4>Notes & Reflections on Collected Materials:</h4>
+                    <p>Reflected on <strong>Doctrine and Covenants 88:118</strong>, which teaches that learning requires real effort, whether studying IT or the gospel. Asking sincere questions does not indicate weak faith; rather, holding onto known truths while searching yields patience and growth. Additionally, Elder Neil L. Andersen's counsel reminded me that not everything on the internet is accurate—God is the source of all truth, and we must verify our sources and apply spiritual discernment in both spiritual and professional endeavors.</p>
+                </div>
             </div>
         </div>
 
-        <!-- WEEKLY JOURNEY & REFLECTIONS -->
-        <h2 class="section-title">Weekly Spiritual & Professional Evolution</h2>
-        <div class="timeline">
-
-            <!-- WEEK 1 -->
-            <div class="timeline-item">
-                <div class="timeline-week">Week 1</div>
-                <h3 class="timeline-title">Foundations of Faith, Learning, and Discernment</h3>
-                <p>Established the guiding principles of study and faith. Reflected on Elder Neil L. Andersen's counsel regarding truth discernment in the digital age, emphasizing that asking sincere questions strengthens faith when rooted in divine truth.</p>
+        <!-- WEEK 2 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div>
+                    <span class="week-tag">Week 2</span>
+                    Active Engagement, Stewardship & Spiritual Creation
+                </div>
+                <span class="icon">▼</span>
             </div>
-
-            <!-- WEEK 2 -->
-            <div class="timeline-item">
-                <div class="timeline-week">Week 2</div>
-                <h3 class="timeline-title">Active Agency & Spiritually Creating First</h3>
-                <p>Integrated D&C 58:27–28 (acting as an agent of free will) and the BYU-Idaho Leadership Toolkit principle of "Creating Spiritually First." Connected President Nelson's call to make time for the Lord with maintaining calm focus during technical project architectures.</p>
+            <div class="accordion-content">
+                <div class="content-box">
+                    <h4>Organizing Themes:</h4>
+                    <ul>
+                        <li><strong>Personal Agency and Active Engagement:</strong> Taking personal initiative, managing time effectively, and learning continuously without waiting to be told.</li>
+                        <li><strong>Integrity, Protection, and Stewardship (Mosiah 2:17):</strong> Viewing user privacy and cybersecurity as a solemn responsibility to protect Heavenly Father's children.</li>
+                        <li><strong>Spiritual Creation and Intentional Planning:</strong> Thoughtfully structuring projects with divine guidance prior to physical execution.</li>
+                    </ul>
+                </div>
+                <div class="content-box">
+                    <h4>Notes & Reflections on Collected Materials:</h4>
+                    <ul>
+                        <li><strong>D&C 58:27–28:</strong> Teaches being "anxiously engaged in a good cause." In IT, we cannot wait until systems break; we must proactively harden skills and systems.</li>
+                        <li><strong>President Russell M. Nelson ("Make Time for the Lord"):</strong> Making daily time for spiritual habits brings clarity, focus, and peace amidst complex technical projects.</li>
+                        <li><strong>Elder Jan E. Newman ("Building Strong Foundations"):</strong> A system is only as strong as its baseline foundation. Rooting life in Christ builds resilience.</li>
+                        <li><strong>"Create Spiritually First" (BYU-Idaho Toolkit):</strong> Planning, designing, and seeking divine guidance before writing code or deploying network configurations.</li>
+                    </ul>
+                </div>
             </div>
+        </div>
 
-            <!-- WEEK 3 -->
-            <div class="timeline-item">
-                <div class="timeline-week">Week 3</div>
-                <h3 class="timeline-title">Temple Covenants, Peace, and Intertwined Strands</h3>
-                <p>Pondered the blessings of the temple as a source of peace (The Prince of Peace). Applied Elder Bednar's analogy of intertwined strands, recognizing how spiritual covenants and technical expertise weave together to form unyielding professional integrity under pressure.</p>
+        <!-- WEEK 3 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div>
+                    <span class="week-tag">Week 3</span>
+                    Temple Covenants, Peace & Intertwined Strands
+                </div>
+                <span class="icon">▼</span>
             </div>
-
-            <!-- WEEK 4 -->
-            <div class="timeline-item">
-                <div class="timeline-week">Week 4</div>
-                <h3 class="timeline-title">Resilience & Ethical Alignment Matrix</h3>
-                <p>Addressed complex security vs. privacy trade-offs (Zero-Trust & anonymized logging). Drawing from Elder Wirthlin ("Come What May, and Love It") and Elder Uchtdorf ("Be Not Afraid, Only Believe"), developed resilience when navigating unexpected system failure and collaborative challenges.</p>
+            <div class="accordion-content">
+                <div class="content-box">
+                    <h4>Foundational Temple Principles:</h4>
+                    <ul>
+                        <li><strong>Jesus Christ: The Prince of Peace:</strong> True peace comes through Christ's gospel, allowing technical leaders to maintain calm discernment during high-stress operational outages.</li>
+                        <li><strong>Blessings of the Temple & Covenants:</strong> Entering the temple provides spiritual perspective and strength, re-anchoring our daily efforts in eternal purpose.</li>
+                        <li><strong>Honoring Sacred Commitments:</strong> Never taking temple blessings or professional trusts for granted; upholding absolute honesty and integrity.</li>
+                    </ul>
+                </div>
+                <div class="content-box">
+                    <h4>Notes & Reflections (Elder Bednar's Intertwined Strands):</h4>
+                    <p>Pondering temple covenants in a serene setting revealed how spiritual covenants and professional practices intertwiningly strengthen one another, like Elder Bednar's analogy of rope strands. Spiritual devotion enhances professional integrity, while professional diligence honors God-given talents, forming an unyielding foundation for ethical leadership in IT.</p>
+                </div>
             </div>
+        </div>
 
-            <!-- WEEK 5 -->
-            <div class="timeline-item">
-                <div class="timeline-week">Week 5</div>
-                <h3 class="timeline-title">Christlike Integration & Personal Warning Signs</h3>
-                <p>Grounded in Luke 21:19 ("In your patience possess ye your souls"), mapped personal warning signs (burnout, technical pride, ethical compromise) and established realignment strategies centered on prayer, scriptural reflection, and Christlike service.</p>
+        <!-- WEEK 4 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div>
+                    <span class="week-tag">Week 4</span>
+                    Resilience, System Defense & Alignment Matrix
+                </div>
+                <span class="icon">▼</span>
             </div>
+            <div class="accordion-content">
+                <div class="content-box">
+                    <h4>Professional-Spiritual Alignment Matrix:</h4>
+                    <ul>
+                        <li><strong>Cybersecurity & Hardening ↔ Stewardship (Mosiah 2:17):</strong> Safeguarding networks and user data is fundamentally an act of service protecting God's children.</li>
+                        <li><strong>Incident Response ↔ Faith & Resilience:</strong> Drawing from Elder Wirthlin ("Come What May, and Love It") and Elder Uchtdorf ("Be Not Afraid, Only Believe") to maintain calm integrity during technical friction.</li>
+                        <li><strong>Application Ethics ↔ Creating Spiritually First:</strong> Architecting applications with user dignity and privacy-preserving audit logs (Zero-Trust) before writing code.</li>
+                    </ul>
+                </div>
+                <div class="content-box">
+                    <h4>Project Integration Notes:</h4>
+                    <p>Upgraded technical project documentation (Secure System Architecture) by reflecting on corporate privacy-versus-security trade-offs. Integrated Zero-Trust access baselines ensuring security protections never degrade user privacy or enable unauthorized surveillance.</p>
+                </div>
+            </div>
+        </div>
 
+        <!-- WEEK 5 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div>
+                    <span class="week-tag">Week 5</span>
+                    Christlike Attributes, Warning Signs & Realignment
+                </div>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-box">
+                    <h4>Luke 21:19 Integration:</h4>
+                    <p><em>"In your patience possess ye your souls."</em> High-pressure IT environments require Christlike patience and emotional control to transform technical tasks into sacred stewardship.</p>
+                </div>
+                <div class="content-box">
+                    <h4>Personal Warning Signs & Realignment Strategies:</h4>
+                    <ul>
+                        <li><strong>Burnout & Impatience:</strong> Short tempers during system outages. <em>Realignment:</em> Pausing for quiet reflection and prayer to cultivate patience.</li>
+                        <li><strong>Technical Pride:</strong> Relying strictly on intellect while marginalizing spiritual guidance. <em>Realignment:</em> Meditating daily on D&C 58:26–28 to stay humble.</li>
+                        <li><strong>Ethical Compromise:</strong> Succumbing to organizational pressure for privacy shortcuts. <em>Realignment:</em> Re-anchoring in Mosiah 2:17 to advocate for user privacy.</li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -248,5 +329,21 @@
         </p>
     </footer>
 
+    <script>
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('active');
+            
+            // Close all accordion items
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Open clicked item if it was closed
+            if (!isOpen) {
+                item.classList.add('active');
+            }
+        }
+    </script>
 </body>
 </html>
