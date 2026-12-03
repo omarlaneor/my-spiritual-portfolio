@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritual Progression Portfolio | Omar Junior Osorio Leon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1A365D;
+            --accent-gold: #C59B27;
+            --light-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0F172A 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #CBD5E1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 0.5rem auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background-color: #FEF3C7;
+            color: #92400E;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            padding-left: 2rem;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 0.2rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            border: 3px solid var(--accent-gold);
+        }
+
+        .timeline-week {
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Spiritual Progression Portfolio</h1>
+        <p>Omar Junior Osorio Leon | IT Capstone — Ensign College</p>
+        <p style="font-style: italic; font-size: 0.95rem; margin-top: 0.5rem; color: #E2E8F0;">
+            "Integrating Disciple Leadership, Covenants, and Ethical Stewardship into Cybersecurity & Technology"
+        </p>
+    </header>
+
+    <div class="container">
+
+        <!-- GUIDING PRINCIPLES -->
+        <h2 class="section-title">Foundational Guiding Principles</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Faith & Trust in God <span class="badge">Core Anchor</span></h3>
+                <p>Trusting Heavenly Father means advancing with confidence even when technical or life challenges lack immediate answers. Spiritual guidance provides the clarity needed to make ethical decisions in complex IT environments.</p>
+            </div>
+            <div class="card">
+                <h3>Study & Faith (D&C 88:118) <span class="badge">Growth</span></h3>
+                <p>In a rapidly changing technological landscape, continuous learning requires both intellectual diligence and spiritual discernment, ensuring we seek truth from reliable, God-given sources.</p>
+            </div>
+            <div class="card">
+                <h3>Stewardship & Protection (Mosiah 2:17) <span class="badge">Service</span></h3>
+                <p>Cybersecurity is fundamentally a service profession. Protecting network infrastructure and user privacy is a concrete way of safeguarding God's children with integrity and respect.</p>
+            </div>
+        </div>
+
+        <!-- WEEKLY JOURNEY & REFLECTIONS -->
+        <h2 class="section-title">Weekly Spiritual & Professional Evolution</h2>
+        <div class="timeline">
+
+            <!-- WEEK 1 -->
+            <div class="timeline-item">
+                <div class="timeline-week">Week 1</div>
+                <h3 class="timeline-title">Foundations of Faith, Learning, and Discernment</h3>
+                <p>Established the guiding principles of study and faith. Reflected on Elder Neil L. Andersen's counsel regarding truth discernment in the digital age, emphasizing that asking sincere questions strengthens faith when rooted in divine truth.</p>
+            </div>
+
+            <!-- WEEK 2 -->
+            <div class="timeline-item">
+                <div class="timeline-week">Week 2</div>
+                <h3 class="timeline-title">Active Agency & Spiritually Creating First</h3>
+                <p>Integrated D&C 58:27–28 (acting as an agent of free will) and the BYU-Idaho Leadership Toolkit principle of "Creating Spiritually First." Connected President Nelson's call to make time for the Lord with maintaining calm focus during technical project architectures.</p>
+            </div>
+
+            <!-- WEEK 3 -->
+            <div class="timeline-item">
+                <div class="timeline-week">Week 3</div>
+                <h3 class="timeline-title">Temple Covenants, Peace, and Intertwined Strands</h3>
+                <p>Pondered the blessings of the temple as a source of peace (The Prince of Peace). Applied Elder Bednar's analogy of intertwined strands, recognizing how spiritual covenants and technical expertise weave together to form unyielding professional integrity under pressure.</p>
+            </div>
+
+            <!-- WEEK 4 -->
+            <div class="timeline-item">
+                <div class="timeline-week">Week 4</div>
+                <h3 class="timeline-title">Resilience & Ethical Alignment Matrix</h3>
+                <p>Addressed complex security vs. privacy trade-offs (Zero-Trust & anonymized logging). Drawing from Elder Wirthlin ("Come What May, and Love It") and Elder Uchtdorf ("Be Not Afraid, Only Believe"), developed resilience when navigating unexpected system failure and collaborative challenges.</p>
+            </div>
+
+            <!-- WEEK 5 -->
+            <div class="timeline-item">
+                <div class="timeline-week">Week 5</div>
+                <h3 class="timeline-title">Christlike Integration & Personal Warning Signs</h3>
+                <p>Grounded in Luke 21:19 ("In your patience possess ye your souls"), mapped personal warning signs (burnout, technical pride, ethical compromise) and established realignment strategies centered on prayer, scriptural reflection, and Christlike service.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Omar Junior Osorio Leon | Ensign College IT Capstone</p>
+        <p style="margin-top: 0.5rem;">
+            Explore my <a href="https://omarlaneor.github.io/my-growth-portfolio/" target="_blank">Professional Growth Portfolio</a>
+        </p>
+    </footer>
+
+</body>
+</html>
